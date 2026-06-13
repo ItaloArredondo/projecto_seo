@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useMemo, useState } from "react"
 import {
@@ -83,26 +83,26 @@ function ReportGenerator({
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-slate-950/80 p-4 backdrop-blur-sm">
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4 backdrop-blur-sm">
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-300 bg-white p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="flex items-center gap-2 text-xl font-semibold text-white">
-              <Sparkles className="h-5 w-5 text-indigo-400" />
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-slate-950">
+              <Sparkles className="h-5 w-5 text-black" />
               Generar reporte automático
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-slate-600">
               La IA analizará las URLs elegidas usando DataForSEO y su historial del keyword mapping.
             </p>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-white" aria-label="Cerrar">
+          <button onClick={onClose} className="text-slate-600 hover:text-slate-950" aria-label="Cerrar">
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="mt-6 space-y-5">
           <div>
-            <span className="mb-2 block text-sm font-medium text-slate-200">Período del reporte</span>
+            <span className="mb-2 block text-sm font-medium text-slate-800">Período del reporte</span>
             <div className="grid grid-cols-3 gap-2">
               {(["Semanal", "Mensual", "Personalizado"] as ReportPeriod[]).map((period) => (
                 <button
@@ -110,8 +110,8 @@ function ReportGenerator({
                   onClick={() => changePeriod(period)}
                   className={`rounded-lg border px-3 py-2.5 text-sm ${
                     periodType === period
-                      ? "border-indigo-500 bg-indigo-500/15 text-indigo-300"
-                      : "border-slate-700 text-slate-400"
+                      ? "border-black bg-[#d7ff00]/50 text-black"
+                      : "border-slate-300 text-slate-600"
                   }`}
                 >
                   {period}
@@ -122,7 +122,7 @@ function ReportGenerator({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <label>
-              <span className="mb-1.5 block text-xs text-slate-400">Desde</span>
+              <span className="mb-1.5 block text-xs text-slate-600">Desde</span>
               <input
                 type="date"
                 value={periodStart}
@@ -130,11 +130,11 @@ function ReportGenerator({
                   setPeriodStart(event.target.value)
                   setManualSelection(null)
                 }}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white"
+                className="w-full rounded-lg border border-slate-300 bg-[#f4f4f0] px-3 py-2.5 text-sm text-slate-950"
               />
             </label>
             <label>
-              <span className="mb-1.5 block text-xs text-slate-400">Hasta</span>
+              <span className="mb-1.5 block text-xs text-slate-600">Hasta</span>
               <input
                 type="date"
                 value={periodEnd}
@@ -142,12 +142,12 @@ function ReportGenerator({
                   setPeriodEnd(event.target.value)
                   setManualSelection(null)
                 }}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white"
+                className="w-full rounded-lg border border-slate-300 bg-[#f4f4f0] px-3 py-2.5 text-sm text-slate-950"
               />
             </label>
           </div>
 
-          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/50 p-3 text-sm text-slate-300">
+          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">
             <input
               type="checkbox"
               checked={onlyOptimizedInPeriod}
@@ -155,24 +155,24 @@ function ReportGenerator({
                 setOnlyOptimizedInPeriod(event.target.checked)
                 setManualSelection(null)
               }}
-              className="accent-indigo-500"
+              className="accent-black"
             />
             Incluir solo URLs cuya optimización fue registrada dentro del período
           </label>
 
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-200">URLs optimizadas</span>
+              <span className="text-sm font-medium text-slate-800">URLs optimizadas</span>
               <span className="text-xs text-slate-500">{selectedUrls.length} seleccionadas</span>
             </div>
-            <div className="max-h-64 space-y-2 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/40 p-2">
+            <div className="max-h-64 space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2">
               {eligible.map((category) => {
                 const checked = selectedUrls.includes(category.url)
                 return (
                   <label
                     key={category.url}
                     className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 ${
-                      checked ? "border-indigo-500/50 bg-indigo-500/10" : "border-slate-800"
+                      checked ? "border-black/50 bg-[#d7ff00]/35" : "border-slate-200"
                     }`}
                   >
                     <input
@@ -185,11 +185,11 @@ function ReportGenerator({
                             : [...selectedUrls, category.url],
                         )
                       }
-                      className="mt-1 accent-indigo-500"
+                      className="mt-1 accent-black"
                     />
                     <span className="min-w-0">
-                      <span className="block font-medium text-slate-200">{category.categoria}</span>
-                      <span className="block truncate font-mono text-xs text-indigo-300">{category.url}</span>
+                      <span className="block font-medium text-slate-800">{category.categoria}</span>
+                      <span className="block truncate font-mono text-xs text-black">{category.url}</span>
                       <span className="mt-1 block text-[11px] text-slate-500">
                         Optimizada el {new Date(category.optimizadoEl).toLocaleDateString("es-PE")} · {category.keywords.length} keywords
                       </span>
@@ -207,13 +207,13 @@ function ReportGenerator({
         </div>
 
         <div className="mt-6 flex justify-end gap-3">
-          <button onClick={onClose} className="rounded-lg border border-slate-700 px-4 py-2.5 text-sm text-slate-300">
+          <button onClick={onClose} className="rounded-lg border border-slate-300 px-4 py-2.5 text-sm text-slate-700">
             Cancelar
           </button>
           <button
             disabled={!selectedUrls.length}
             onClick={() => onGenerate({ periodType, periodStart, periodEnd, selectedUrls })}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#d7ff00] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-[#c8ed00] disabled:opacity-40"
           >
             <Sparkles className="h-4 w-4" />
             Generar reporte
@@ -313,7 +313,7 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
   return (
     <div className="px-4 py-6 sm:px-6 lg:px-8">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <button onClick={onBack} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white">
+        <button onClick={onBack} className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-950">
           <ArrowLeft className="h-4 w-4" />
           Volver a reportes
         </button>
@@ -322,7 +322,7 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
             await downloadPdf(report)
             notify("PDF generado y descargado correctamente.")
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#d7ff00] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-[#c8ed00]"
         >
           <Download className="h-4 w-4" />
           Descargar PDF
@@ -337,36 +337,36 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
 
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-5">
-          <section className="rounded-xl border border-indigo-500/25 bg-indigo-500/5 p-5">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
-              <Sparkles className="h-5 w-5 text-indigo-400" />
+          <section className="rounded-xl border border-black/25 bg-[#d7ff00]/20 p-5">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-950">
+              <Sparkles className="h-5 w-5 text-black" />
               Resumen ejecutivo
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300">{report.summary}</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-700">{report.summary}</p>
           </section>
 
           <section>
-            <h2 className="mb-3 text-lg font-semibold text-white">URLs optimizadas en este período</h2>
+            <h2 className="mb-3 text-lg font-semibold text-slate-950">URLs optimizadas en este período</h2>
             <div className="space-y-3">
               {report.optimizedUrls.map((analysis) => {
                 const improved = analysis.verdict === "Mejoró"
                 const Icon = improved ? TrendingUp : TrendingDown
                 return (
-                  <article key={analysis.url} className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
-                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800 p-4">
+                  <article key={analysis.url} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 p-4">
                       <div>
                         <div className="flex items-center gap-2">
                           <Icon className={`h-5 w-5 ${improved ? "text-emerald-400" : "text-rose-400"}`} />
-                          <h3 className="font-semibold text-white">{analysis.categoria}</h3>
+                          <h3 className="font-semibold text-slate-950">{analysis.categoria}</h3>
                           <span className={`rounded-full px-2 py-0.5 text-xs ${improved ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`}>
                             {analysis.verdict}
                           </span>
                         </div>
-                        <p className="mt-1 font-mono text-xs text-indigo-300">{analysis.url}</p>
+                        <p className="mt-1 font-mono text-xs text-black">{analysis.url}</p>
                       </div>
                       <div className="text-right">
                         <p className="text-xs text-slate-500">Posición promedio</p>
-                        <p className="font-semibold text-white">
+                        <p className="font-semibold text-slate-950">
                           {analysis.avgBefore.toFixed(1)} → {analysis.avgCurrent.toFixed(1)}
                           <span className={`ml-2 ${analysis.netChange >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                             {analysis.netChange >= 0 ? "+" : ""}{analysis.netChange.toFixed(1)}
@@ -375,7 +375,7 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
                       </div>
                     </div>
                     <div className="p-4">
-                      <p className="text-sm leading-relaxed text-slate-300">{analysis.explanation}</p>
+                      <p className="text-sm leading-relaxed text-slate-700">{analysis.explanation}</p>
                       <div className="mt-3 grid grid-cols-4 gap-2 text-center text-xs">
                         {[
                           ["Mejoraron", analysis.improved],
@@ -383,9 +383,9 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
                           ["Estables", analysis.stable],
                           ["TOP 10", analysis.top10],
                         ].map(([label, value]) => (
-                          <div key={label} className="rounded-lg bg-slate-950/60 p-2">
+                          <div key={label} className="rounded-lg bg-white p-2">
                             <p className="text-slate-500">{label}</p>
-                            <p className="mt-1 text-base font-semibold text-white">{value}</p>
+                            <p className="mt-1 text-base font-semibold text-slate-950">{value}</p>
                           </div>
                         ))}
                       </div>
@@ -404,11 +404,11 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
                           <tbody className="divide-y divide-slate-800">
                             {analysis.keywords.map((keyword) => (
                               <tr key={keyword.keyword}>
-                                <td className="py-2 text-slate-200">{keyword.keyword}</td>
-                                <td className="py-2 text-slate-400">{keyword.intent}</td>
-                                <td className="py-2 text-right text-slate-400">{keyword.volume.toLocaleString("es-PE")}</td>
+                                <td className="py-2 text-slate-800">{keyword.keyword}</td>
+                                <td className="py-2 text-slate-600">{keyword.intent}</td>
+                                <td className="py-2 text-right text-slate-600">{keyword.volume.toLocaleString("es-PE")}</td>
                                 <td className="py-2 text-center text-slate-500">#{keyword.before}</td>
-                                <td className="py-2 text-center font-semibold text-white">#{keyword.current}</td>
+                                <td className="py-2 text-center font-semibold text-slate-950">#{keyword.current}</td>
                                 <td className={`py-2 text-right font-semibold ${keyword.change >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                                   {keyword.change >= 0 ? "+" : ""}{keyword.change}
                                 </td>
@@ -425,10 +425,10 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
           </section>
         </div>
 
-        <aside className="h-fit rounded-xl border border-slate-800 bg-slate-900 xl:sticky xl:top-6">
-          <div className="border-b border-slate-800 p-4">
-            <h2 className="flex items-center gap-2 font-semibold text-white">
-              <MessageCircle className="h-4 w-4 text-indigo-400" />
+        <aside className="h-fit rounded-xl border border-slate-200 bg-white xl:sticky xl:top-6">
+          <div className="border-b border-slate-200 p-4">
+            <h2 className="flex items-center gap-2 font-semibold text-slate-950">
+              <MessageCircle className="h-4 w-4 text-black" />
               Pregunta sobre este reporte
             </h2>
             <p className="mt-1 text-xs text-slate-500">El chat usa solo la data incluida en el informe.</p>
@@ -438,10 +438,10 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
               <div
                 key={message.id}
                 className={`rounded-xl px-3 py-2.5 text-sm leading-relaxed ${
-                  message.role === "user" ? "ml-8 bg-indigo-600 text-white" : "mr-4 bg-slate-950 text-slate-300"
+                  message.role === "user" ? "ml-8 bg-[#d7ff00] text-slate-950" : "mr-4 bg-[#f4f4f0] text-slate-700"
                 }`}
               >
-                {message.role === "assistant" && <Bot className="mb-1 h-4 w-4 text-indigo-400" />}
+                {message.role === "assistant" && <Bot className="mb-1 h-4 w-4 text-black" />}
                 {message.text}
               </div>
             ))}
@@ -451,15 +451,15 @@ function ReportDetail({ report, onBack }: { report: GeneratedSeoReport; onBack: 
               event.preventDefault()
               ask()
             }}
-            className="flex gap-2 border-t border-slate-800 p-3"
+            className="flex gap-2 border-t border-slate-200 p-3"
           >
             <input
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               placeholder="¿Qué URL mejoró más?"
-              className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-[#f4f4f0] px-3 py-2 text-sm text-slate-950 outline-none focus:border-black"
             />
-            <button className="rounded-lg bg-indigo-600 p-2.5 text-white" aria-label="Enviar pregunta">
+            <button className="rounded-lg bg-[#d7ff00] p-2.5 text-slate-950" aria-label="Enviar pregunta">
               <Send className="h-4 w-4" />
             </button>
           </form>
@@ -512,14 +512,14 @@ export function ReportsHistory({
         />
         <button
           onClick={() => setShowGenerator(true)}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#d7ff00] px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-[#c8ed00]"
         >
           <Plus className="h-4 w-4" />
           Nuevo reporte
         </button>
       </div>
 
-      <h2 className="mb-3 text-sm font-medium text-slate-400">Plantillas</h2>
+      <h2 className="mb-3 text-sm font-medium text-slate-600">Plantillas</h2>
       <div className="grid gap-4 md:grid-cols-3">
         {[
           ["Reporte mensual", "KPIs, tráfico y URLs optimizadas del último mes."],
@@ -529,24 +529,24 @@ export function ReportsHistory({
           <button
             key={title}
             onClick={() => setShowGenerator(true)}
-            className="rounded-xl border border-slate-800 bg-slate-900 p-5 text-left hover:border-indigo-500/50"
+            className="rounded-xl border border-slate-200 bg-white p-5 text-left hover:border-black/50"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-500/15">
-              <FileText className="h-4 w-4 text-indigo-400" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#d7ff00]/50">
+              <FileText className="h-4 w-4 text-black" />
             </span>
-            <h3 className="mt-3 font-semibold text-white">{title}</h3>
-            <p className="mt-1 text-sm text-slate-400">{description}</p>
-            <span className="mt-4 block text-xs font-medium text-indigo-400">Generar →</span>
+            <h3 className="mt-3 font-semibold text-slate-950">{title}</h3>
+            <p className="mt-1 text-sm text-slate-600">{description}</p>
+            <span className="mt-4 block text-xs font-medium text-black">Generar →</span>
           </button>
         ))}
       </div>
 
-      <h2 className="mb-3 mt-7 text-sm font-medium text-slate-400">Historial</h2>
-      <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+      <h2 className="mb-3 mt-7 text-sm font-medium text-slate-600">Historial</h2>
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
         {reports.length ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-800 bg-slate-950/40 text-xs uppercase tracking-wide text-slate-500">
+              <thead className="border-b border-slate-200 bg-white text-xs uppercase tracking-wide text-slate-500">
                 <tr>
                   <th className="px-4 py-3 font-medium">Reporte</th>
                   <th className="px-4 py-3 font-medium">Tipo</th>
@@ -558,24 +558,24 @@ export function ReportsHistory({
               </thead>
               <tbody className="divide-y divide-slate-800">
                 {reports.map((report) => (
-                  <tr key={report.id} className="hover:bg-slate-800/35">
-                    <td className="px-4 py-3 font-medium text-slate-200">{report.title}</td>
-                    <td className="px-4 py-3 text-slate-400">{report.periodType}</td>
-                    <td className="px-4 py-3 text-slate-400">{report.periodStart} → {report.periodEnd}</td>
-                    <td className="px-4 py-3 text-slate-400">{report.optimizedUrls.length}</td>
-                    <td className="px-4 py-3 text-slate-400">{new Date(report.generatedAt).toLocaleString("es-PE")}</td>
+                  <tr key={report.id} className="hover:bg-slate-100/35">
+                    <td className="px-4 py-3 font-medium text-slate-800">{report.title}</td>
+                    <td className="px-4 py-3 text-slate-600">{report.periodType}</td>
+                    <td className="px-4 py-3 text-slate-600">{report.periodStart} → {report.periodEnd}</td>
+                    <td className="px-4 py-3 text-slate-600">{report.optimizedUrls.length}</td>
+                    <td className="px-4 py-3 text-slate-600">{new Date(report.generatedAt).toLocaleString("es-PE")}</td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => setActiveReport(report)}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:text-white"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-2.5 py-1.5 text-xs text-slate-700 hover:text-slate-950"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Ver
                         </button>
                         <button
                           onClick={() => void downloadPdf(report)}
-                          className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:text-white"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 px-2.5 py-1.5 text-xs text-slate-700 hover:text-slate-950"
                         >
                           <Download className="h-3.5 w-3.5" />
                           PDF
@@ -590,8 +590,8 @@ export function ReportsHistory({
         ) : (
           <div className="p-10 text-center">
             <FileText className="mx-auto h-8 w-8 text-slate-600" />
-            <p className="mt-3 text-sm text-slate-400">Todavía no hay reportes para este proyecto.</p>
-            <button onClick={() => setShowGenerator(true)} className="mt-3 text-sm font-medium text-indigo-400">
+            <p className="mt-3 text-sm text-slate-600">Todavía no hay reportes para este proyecto.</p>
+            <button onClick={() => setShowGenerator(true)} className="mt-3 text-sm font-medium text-black">
               Generar el primero
             </button>
           </div>
@@ -599,10 +599,10 @@ export function ReportsHistory({
       </div>
 
       {isGenerating && (
-        <div className="fixed inset-0 z-[60] grid place-items-center bg-slate-950/80">
-          <div className="rounded-xl border border-indigo-500/30 bg-slate-900 p-6 text-center">
-            <Loader2 className="mx-auto h-7 w-7 animate-spin text-indigo-400" />
-            <p className="mt-3 font-medium text-white">Analizando keyword mapping...</p>
+        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/45">
+          <div className="rounded-xl border border-black/30 bg-white p-6 text-center">
+            <Loader2 className="mx-auto h-7 w-7 animate-spin text-black" />
+            <p className="mt-3 font-medium text-slate-950">Analizando keyword mapping...</p>
             <p className="mt-1 text-xs text-slate-500">Comparando posiciones y redactando explicaciones.</p>
           </div>
         </div>

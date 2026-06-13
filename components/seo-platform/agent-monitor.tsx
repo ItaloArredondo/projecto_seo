@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import {
   ResponsiveContainer,
@@ -40,14 +40,14 @@ function StatCard({
   accent: string
 }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
+    <div className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex items-center gap-3">
         <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${accent}`}>
           <Icon className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-xs text-slate-400">{label}</p>
-          <p className="text-xl font-semibold text-slate-100">{value}</p>
+          <p className="text-xs text-slate-600">{label}</p>
+          <p className="text-xl font-semibold text-slate-950">{value}</p>
         </div>
       </div>
     </div>
@@ -75,7 +75,7 @@ export function AgentMonitor() {
           icon={Cpu}
           label="Tokens de entrada (semana)"
           value={numberFmt.format(totalIn)}
-          accent="bg-indigo-600/15 text-indigo-400"
+          accent="bg-[#d7ff00]/15 text-black"
         />
         <StatCard
           icon={Cpu}
@@ -99,8 +99,8 @@ export function AgentMonitor() {
 
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Consumo de tokens */}
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-          <h3 className="text-sm font-semibold text-slate-200">
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <h3 className="text-sm font-semibold text-slate-800">
             Consumo de Tokens (entrada / salida)
           </h3>
           <p className="mt-0.5 text-xs text-slate-500">Claude Sonnet 4.x · últimos 7 días</p>
@@ -120,8 +120,8 @@ export function AgentMonitor() {
         </div>
 
         {/* Latencia por agente */}
-        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-          <h3 className="text-sm font-semibold text-slate-200">Latencia promedio por Agente</h3>
+        <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <h3 className="text-sm font-semibold text-slate-800">Latencia promedio por Agente</h3>
           <p className="mt-0.5 text-xs text-slate-500">Pipeline Extractor → Analista → Redactor (ms)</p>
           <div className="mt-4 h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -142,13 +142,13 @@ export function AgentMonitor() {
       </div>
 
       {/* Logs históricos */}
-      <div className="mt-6 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
-        <div className="border-b border-slate-800 px-4 py-3">
-          <h3 className="text-sm font-semibold text-slate-200">Logs históricos del sistema · agent_logs</h3>
+      <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="border-b border-slate-200 px-4 py-3">
+          <h3 className="text-sm font-semibold text-slate-800">Logs históricos del sistema · agent_logs</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-950/40 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 bg-white text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Log ID</th>
                 <th className="px-4 py-3 font-medium">Reporte</th>
@@ -160,18 +160,18 @@ export function AgentMonitor() {
             </thead>
             <tbody className="divide-y divide-slate-800">
               {AGENT_LOGS.map((log) => (
-                <tr key={log.id} className="hover:bg-slate-800/40">
-                  <td className="px-4 py-3 font-mono text-xs text-slate-400">{log.id}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-400">{log.reportId}</td>
+                <tr key={log.id} className="hover:bg-slate-100/40">
+                  <td className="px-4 py-3 font-mono text-xs text-slate-600">{log.id}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-slate-600">{log.reportId}</td>
                   <td className="px-4 py-3">
-                    <span className="rounded bg-indigo-600/15 px-2 py-0.5 text-xs text-indigo-300">
+                    <span className="rounded bg-[#d7ff00]/15 px-2 py-0.5 text-xs text-black">
                       {log.agent_role}
                     </span>
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-300">
+                  <td className="px-4 py-3 font-mono text-xs text-slate-700">
                     {numberFmt.format(log.input_tokens)} / {numberFmt.format(log.output_tokens)}
                   </td>
-                  <td className="px-4 py-3 text-slate-300">{numberFmt.format(log.latency_ms)} ms</td>
+                  <td className="px-4 py-3 text-slate-700">{numberFmt.format(log.latency_ms)} ms</td>
                   <td className="px-4 py-3">
                     {log.error_message ? (
                       <span className="inline-flex items-center gap-1.5 text-xs text-rose-400">

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import {
   createContext,
@@ -38,14 +38,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-emerald-500/30 bg-slate-900 px-4 py-3 shadow-lg shadow-emerald-500/10"
+            className="pointer-events-auto flex items-start gap-3 rounded-lg border border-emerald-500/30 bg-white px-4 py-3 shadow-lg shadow-emerald-500/10"
             role="status"
           >
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
-            <p className="text-sm leading-relaxed text-slate-200">{t.message}</p>
+            <p className="text-sm leading-relaxed text-slate-800">{t.message}</p>
             <button
               onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
-              className="text-slate-500 hover:text-slate-300"
+              className="text-slate-500 hover:text-slate-700"
               aria-label="Cerrar notificación"
             >
               <X className="h-4 w-4" />

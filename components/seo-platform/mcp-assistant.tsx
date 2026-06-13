@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useRef, useState } from "react"
 import { Bot, Send, User, Loader2, Sparkles } from "lucide-react"
@@ -70,7 +70,7 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
 
   return (
     <div className="flex h-[calc(100vh-0px)] flex-col lg:h-screen">
-      <div className="border-b border-slate-800 px-4 py-5 sm:px-6 lg:px-8">
+      <div className="border-b border-slate-200 px-4 py-5 sm:px-6 lg:px-8">
         <PageHeader
           title="Asistente Conversacional MCP"
           subtitle={`${projectName} · Model Context Protocol + Agentes de IA (Extractor → Analista → Redactor)`}
@@ -82,14 +82,14 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
         <div className="flex min-h-0 flex-col">
           <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
             {messages.length === 0 && !isLoading && (
-              <div className="mx-auto max-w-2xl rounded-xl border border-slate-800 bg-slate-900 p-6 text-center">
-                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600/15">
-                  <Sparkles className="h-6 w-6 text-indigo-400" />
+              <div className="mx-auto max-w-2xl rounded-xl border border-slate-200 bg-white p-6 text-center">
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#d7ff00]/15">
+                  <Sparkles className="h-6 w-6 text-black" />
                 </span>
-                <h3 className="mt-3 text-sm font-semibold text-slate-200">
+                <h3 className="mt-3 text-sm font-semibold text-slate-800">
                   Ingresa una consulta en lenguaje natural
                 </h3>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-slate-600">
                   El analista SEO puede solicitar análisis sobre keywords, categorías o contenido.
                 </p>
                 <div className="mt-4 flex flex-col gap-2">
@@ -97,7 +97,7 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
                     <button
                       key={s}
                       onClick={() => runQuery(s)}
-                      className="rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2 text-left text-sm text-slate-300 transition-colors hover:border-indigo-500/50 hover:bg-slate-800"
+                      className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm text-slate-700 transition-colors hover:border-black/50 hover:bg-slate-100"
                     >
                       {s}
                     </button>
@@ -112,14 +112,14 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
                 className={`flex gap-3 ${m.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {m.role === "assistant" && (
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600">
-                    <Bot className="h-4 w-4 text-white" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#d7ff00]">
+                    <Bot className="h-4 w-4 text-slate-950" />
                   </span>
                 )}
                 <div
                   className={
                     m.role === "user"
-                      ? "max-w-lg rounded-2xl rounded-tr-sm bg-indigo-600 px-4 py-2.5 text-sm text-white"
+                      ? "max-w-lg rounded-2xl rounded-tr-sm bg-[#d7ff00] px-4 py-2.5 text-sm text-slate-950"
                       : "max-w-2xl flex-1"
                   }
                 >
@@ -127,8 +127,8 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
                   {m.report && <AiReportCard report={m.report} />}
                 </div>
                 {m.role === "user" && (
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800">
-                    <User className="h-4 w-4 text-slate-300" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100">
+                    <User className="h-4 w-4 text-slate-700" />
                   </span>
                 )}
               </div>
@@ -137,8 +137,8 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
             {/* Estados de carga técnica */}
             {isLoading && (
               <div className="flex gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600">
-                  <Bot className="h-4 w-4 text-white" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#d7ff00]">
+                  <Bot className="h-4 w-4 text-slate-950" />
                 </span>
                 <div className="flex-1 space-y-2">
                   {LOADING_STAGES.map((stage, i) => {
@@ -150,24 +150,24 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
                         key={stage.tag}
                         className={`flex items-start gap-2.5 rounded-lg border px-3 py-2 ${
                           current
-                            ? "border-indigo-500/40 bg-indigo-600/10"
-                            : "border-slate-800 bg-slate-950/40"
+                            ? "border-black/40 bg-[#d7ff00]/10"
+                            : "border-slate-200 bg-white"
                         }`}
                       >
                         {current ? (
-                          <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-indigo-400" />
+                          <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-black" />
                         ) : (
                           <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                         )}
                         <div className="min-w-0">
                           <span
                             className={`font-mono text-[11px] font-semibold ${
-                              done ? "text-emerald-400" : "text-indigo-300"
+                              done ? "text-emerald-400" : "text-black"
                             }`}
                           >
                             [{stage.tag}]
                           </span>
-                          <p className="text-xs leading-relaxed text-slate-400">{stage.label}</p>
+                          <p className="text-xs leading-relaxed text-slate-600">{stage.label}</p>
                         </div>
                       </div>
                     )
@@ -178,7 +178,7 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
           </div>
 
           {/* Input */}
-          <div className="border-t border-slate-800 bg-slate-900/50 p-4">
+          <div className="border-t border-slate-200 bg-white/50 p-4">
             <form
               onSubmit={(e) => {
                 e.preventDefault()
@@ -191,12 +191,12 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
                 onChange={(e) => setInput(e.target.value)}
                 disabled={isLoading}
                 placeholder="Ej: Revisa el keyword mapping de la categoría Zapatillas..."
-                className="flex-1 rounded-lg border border-slate-800 bg-slate-950 px-4 py-2.5 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 disabled:opacity-50"
+                className="flex-1 rounded-lg border border-slate-200 bg-[#f4f4f0] px-4 py-2.5 text-sm text-slate-800 outline-none placeholder:text-slate-600 focus:border-black focus:ring-1 focus:ring-[#d7ff00] disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#d7ff00] px-4 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-[#c8ed00] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="h-4 w-4" />
                 <span className="hidden sm:inline">Enviar</span>
@@ -212,7 +212,7 @@ export function McpAssistant({ clientId, projectName }: { clientId: string; proj
       </div>
 
       {/* Trazabilidad en móvil/tablet */}
-      <div className="border-t border-slate-800 xl:hidden">
+      <div className="border-t border-slate-200 xl:hidden">
         <TracePanel lastLog={lastLog} />
       </div>
     </div>

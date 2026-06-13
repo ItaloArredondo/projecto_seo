@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useMemo, useState } from "react"
 import {
@@ -38,7 +38,7 @@ import { ProjectSettings, useProjectConnections } from "./project-settings"
 
 const numberFmt = new Intl.NumberFormat("es-PE")
 const currencyFmt = new Intl.NumberFormat("es-PE", { style: "currency", currency: "PEN", maximumFractionDigits: 0 })
-const tooltipStyle = { backgroundColor: "#0f172a", border: "1px solid #334155", borderRadius: "8px", color: "#e2e8f0", fontSize: 12 }
+const tooltipStyle = { backgroundColor: "#ffffff", border: "1px solid #cbd5e1", borderRadius: "8px", color: "#171a21", fontSize: 12 }
 
 function Delta({ value }: { value: number }) {
   const positive = value >= 0
@@ -58,12 +58,12 @@ function KpiCard({ icon: Icon, label, value, delta, note }: {
   note: string
 }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
+    <div className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-400">{label}</span>
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-500/15"><Icon className="h-4 w-4 text-indigo-400" /></span>
+        <span className="text-xs font-medium text-slate-600">{label}</span>
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#d7ff00]/50"><Icon className="h-4 w-4 text-black" /></span>
       </div>
-      <p className="mt-3 text-2xl font-semibold text-white">{value}</p>
+      <p className="mt-3 text-2xl font-semibold text-slate-950">{value}</p>
       <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-500"><Delta value={delta} /> {note}</p>
     </div>
   )
@@ -71,9 +71,9 @@ function KpiCard({ icon: Icon, label, value, delta, note }: {
 
 function SectionTitle({ title, description }: { title: string; description: string }) {
   return (
-    <div className="mb-3 border-l-4 border-indigo-500 pl-3">
-      <h2 className="text-lg font-semibold text-white">{title}</h2>
-      <p className="text-sm text-slate-400">{description}</p>
+    <div className="mb-3 border-l-4 border-black pl-3">
+      <h2 className="text-lg font-semibold text-slate-950">{title}</h2>
+      <p className="text-sm text-slate-600">{description}</p>
     </div>
   )
 }
@@ -82,9 +82,9 @@ function SourceNotice({ name, onConfigure }: { name: string; onConfigure: () => 
   return (
     <div className="rounded-xl border border-dashed border-amber-500/40 bg-amber-500/5 p-8 text-center">
       <Settings className="mx-auto h-6 w-6 text-amber-400" />
-      <h3 className="mt-2 font-semibold text-white">{name} no está conectado</h3>
-      <p className="mt-1 text-sm text-slate-400">Configura esta fuente para visualizar datos orgánicos reales.</p>
-      <button onClick={onConfigure} className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">Configurar conexión</button>
+      <h3 className="mt-2 font-semibold text-slate-950">{name} no está conectado</h3>
+      <p className="mt-1 text-sm text-slate-600">Configura esta fuente para visualizar datos orgánicos reales.</p>
+      <button onClick={onConfigure} className="mt-4 rounded-lg bg-[#d7ff00] px-4 py-2 text-sm font-semibold text-slate-950">Configurar conexión</button>
     </div>
   )
 }
@@ -149,22 +149,22 @@ export function KpiDashboard({ project }: { project: Client }) {
     <div className="px-4 py-6 sm:px-6 lg:px-8">
       <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm text-slate-500">Analytics / <span className="text-slate-300">{project.name}</span></p>
-          <h1 className="mt-1 text-3xl font-bold text-white">{project.name}</h1>
-          <p className="mt-1 text-sm text-indigo-300">{project.domain}</p>
-          <p className="mt-2 inline-flex rounded-full bg-slate-800 px-3 py-1 text-xs text-slate-400">
+          <p className="text-sm text-slate-500">Analytics / <span className="text-slate-700">{project.name}</span></p>
+          <h1 className="mt-1 text-3xl font-bold text-slate-950">{project.name}</h1>
+          <p className="mt-1 text-sm text-black">{project.domain}</p>
+          <p className="mt-2 inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
             Datos orgánicos · comparado contra el período anterior
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <select value={period} onChange={(event) => setPeriod(event.target.value)} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">
+          <select value={period} onChange={(event) => setPeriod(event.target.value)} className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-950">
             <option>Últimos 7 días</option><option>Mes actual</option><option>Últimos 3 meses</option><option>Últimos 12 meses</option>
           </select>
           <span className="text-xs text-slate-500">Actualizado {updated}</span>
-          <button onClick={() => setUpdated("ahora")} className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2.5 text-sm text-slate-300 hover:bg-slate-800">
+          <button onClick={() => setUpdated("ahora")} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100">
             <RefreshCw className="h-4 w-4" /> Actualizar
           </button>
-          <button onClick={() => setShowSettings(true)} className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-3 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+          <button onClick={() => setShowSettings(true)} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-950 hover:bg-slate-100">
             <Settings className="h-4 w-4" /> Configuración
           </button>
         </div>
@@ -177,7 +177,7 @@ export function KpiDashboard({ project }: { project: Client }) {
           ["DataForSEO", connections.dataForSeo],
           ["Shopify", connections.shopify],
         ].map(([name, connected]) => (
-          <span key={String(name)} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${connected ? "bg-emerald-500/10 text-emerald-300" : "bg-slate-800 text-slate-500"}`}>
+          <span key={String(name)} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ${connected ? "bg-emerald-500/10 text-emerald-300" : "bg-slate-100 text-slate-500"}`}>
             <span className={`h-1.5 w-1.5 rounded-full ${connected ? "bg-emerald-400" : "bg-slate-600"}`} />{name}
           </span>
         ))}
@@ -195,8 +195,8 @@ export function KpiDashboard({ project }: { project: Client }) {
         {connections.searchConsole ? (
           <>
             <div className="grid gap-4 xl:grid-cols-[2fr_1fr]">
-              <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-                <h3 className="font-semibold text-white">Evolución del tráfico orgánico</h3>
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="font-semibold text-slate-950">Evolución del tráfico orgánico</h3>
                 <p className="text-xs text-slate-500">Clics, sesiones y usuarios orgánicos · {period}</p>
                 <div className="mt-4 h-72 min-w-0">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 720, height: 288 }}>
@@ -204,7 +204,7 @@ export function KpiDashboard({ project }: { project: Client }) {
                       <defs>
                         <linearGradient id="organicFill" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6366f1" stopOpacity={0.45} /><stop offset="95%" stopColor="#6366f1" stopOpacity={0} /></linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" /><XAxis dataKey="mes" stroke="#64748b" fontSize={11} /><YAxis stroke="#64748b" fontSize={11} /><Tooltip contentStyle={tooltipStyle} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" /><XAxis dataKey="mes" stroke="#64748b" fontSize={11} /><YAxis stroke="#64748b" fontSize={11} /><Tooltip contentStyle={tooltipStyle} />
                       <Area type="monotone" dataKey="sesiones" name="Sesiones orgánicas" stroke="#6366f1" fill="url(#organicFill)" strokeWidth={2.5} />
                       <Line type="monotone" dataKey="clics" name="Clics GSC" stroke="#06b6d4" strokeWidth={2} dot={false} />
                       <Line type="monotone" dataKey="usuarios" name="Usuarios orgánicos" stroke="#10b981" strokeWidth={2} dot={false} />
@@ -212,8 +212,8 @@ export function KpiDashboard({ project }: { project: Client }) {
                   </ResponsiveContainer>
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-                <h3 className="font-semibold text-white">Distribución de posiciones</h3>
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="font-semibold text-slate-950">Distribución de posiciones</h3>
                 <p className="text-xs text-slate-500">Keywords por rango · DataForSEO</p>
                 <div className="h-52">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 320, height: 208 }}>
@@ -221,7 +221,7 @@ export function KpiDashboard({ project }: { project: Client }) {
                   </ResponsiveContainer>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  {positionDistribution.map((item) => <div key={item.name} className="flex items-center justify-between"><span className="flex items-center gap-1.5 text-slate-400"><span className="h-2 w-2 rounded-full" style={{ background: item.color }} />{item.name}</span><b className="text-white">{item.value}</b></div>)}
+                  {positionDistribution.map((item) => <div key={item.name} className="flex items-center justify-between"><span className="flex items-center gap-1.5 text-slate-600"><span className="h-2 w-2 rounded-full" style={{ background: item.color }} />{item.name}</span><b className="text-slate-950">{item.value}</b></div>)}
                 </div>
               </div>
             </div>
@@ -251,11 +251,11 @@ export function KpiDashboard({ project }: { project: Client }) {
               <KpiCard icon={Gauge} label="Tasa de interacción" value="63.2%" delta={4.7} note="Organic Search" />
               <KpiCard icon={Timer} label="Tiempo de interacción" value="1m 46s" delta={6.1} note="promedio por sesión" />
             </div>
-            <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900 p-4">
-              <h3 className="font-semibold text-white">Tasa de interacción orgánica · 12 meses</h3>
+            <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+              <h3 className="font-semibold text-slate-950">Tasa de interacción orgánica · 12 meses</h3>
               <div className="mt-4 h-64 min-w-0">
                 <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 720, height: 256 }}>
-                  <LineChart data={monthlyTrend}><CartesianGrid strokeDasharray="3 3" stroke="#1e293b" /><XAxis dataKey="mes" stroke="#64748b" /><YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} stroke="#64748b" /><Tooltip contentStyle={tooltipStyle} /><Line type="monotone" dataKey="engagement" name="Interacción orgánica" stroke="#f97316" strokeWidth={2.5} dot={false} /></LineChart>
+                  <LineChart data={monthlyTrend}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" /><XAxis dataKey="mes" stroke="#64748b" /><YAxis domain={[0, 100]} tickFormatter={(value) => `${value}%`} stroke="#64748b" /><Tooltip contentStyle={tooltipStyle} /><Line type="monotone" dataKey="engagement" name="Interacción orgánica" stroke="#171a21" strokeWidth={2.5} dot={false} /></LineChart>
                 </ResponsiveContainer>
               </div>
             </div>
@@ -284,12 +284,12 @@ export function KpiDashboard({ project }: { project: Client }) {
                 { name: "Inició checkout", value: Math.round(kpis.conversiones.value * 1.8), label: "53% avanza" },
                 { name: "Compró", value: kpis.conversiones.value, label: "conversión" },
               ]} color="#10b981" />
-              <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-                <h3 className="font-semibold text-white">Conversiones orgánicas por mes</h3>
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="font-semibold text-slate-950">Conversiones orgánicas por mes</h3>
                 <p className="text-xs text-slate-500">Tendencia de resultados atribuidos a SEO</p>
                 <div className="mt-4 h-64 min-w-0">
                   <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 560, height: 256 }}>
-                    <BarChart data={monthlyTrend}><CartesianGrid strokeDasharray="3 3" stroke="#1e293b" /><XAxis dataKey="mes" stroke="#64748b" /><YAxis stroke="#64748b" /><Tooltip contentStyle={tooltipStyle} /><Bar dataKey="conversiones" name="Conversiones SEO" fill="#10b981" radius={[4, 4, 0, 0]} /></BarChart>
+                    <BarChart data={monthlyTrend}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" /><XAxis dataKey="mes" stroke="#64748b" /><YAxis stroke="#64748b" /><Tooltip contentStyle={tooltipStyle} /><Bar dataKey="conversiones" name="Conversiones SEO" fill="#171a21" radius={[4, 4, 0, 0]} /></BarChart>
                   </ResponsiveContainer>
                 </div>
               </div>
@@ -301,19 +301,19 @@ export function KpiDashboard({ project }: { project: Client }) {
       <section className="mt-8">
         <SectionTitle title="SEO técnico, competencia y keywords" description="Señales que explican el rendimiento orgánico y priorizan acciones." />
         <div className="grid gap-4 xl:grid-cols-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <h3 className="font-semibold text-white">Core Web Vitals</h3>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 className="font-semibold text-slate-950">Core Web Vitals</h3>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[["LCP", "2.1 s", "≤ 2.5s", true], ["INP", "180 ms", "≤ 200ms", true], ["CLS", "0.08", "≤ 0.1", true], ["TTFB", "0.9 s", "≤ 0.8s", false]].map(([name, value, target, good]) => (
-                <div key={String(name)} className="rounded-lg border border-slate-800 bg-slate-950/50 p-3">
-                  <div className="flex justify-between text-xs text-slate-400"><span>{name}</span><span className={`h-2 w-2 rounded-full ${good ? "bg-emerald-400" : "bg-amber-400"}`} /></div>
-                  <p className="mt-2 text-xl font-semibold text-white">{value}</p><p className="text-[11px] text-slate-500">Objetivo: {target}</p>
+                <div key={String(name)} className="rounded-lg border border-slate-200 bg-white p-3">
+                  <div className="flex justify-between text-xs text-slate-600"><span>{name}</span><span className={`h-2 w-2 rounded-full ${good ? "bg-emerald-400" : "bg-amber-400"}`} /></div>
+                  <p className="mt-2 text-xl font-semibold text-slate-950">{value}</p><p className="text-[11px] text-slate-500">Objetivo: {target}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <h3 className="font-semibold text-white">Auditoría técnica</h3>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 className="font-semibold text-slate-950">Auditoría técnica</h3>
             <div className="mt-4 space-y-2">
               {[
                 ["Páginas con título duplicado", 18, "bg-rose-400"],
@@ -322,16 +322,16 @@ export function KpiDashboard({ project }: { project: Client }) {
                 ["Enlaces internos rotos", 24, "bg-amber-400"],
                 ["Páginas huérfanas", 9, "bg-slate-400"],
               ].map(([label, count, dotClass]) => (
-                <div key={String(label)} className="flex items-center justify-between rounded-lg border border-slate-800 px-3 py-2.5 text-sm"><span className="flex items-center gap-2 text-slate-300"><span className={`h-2 w-2 rounded-full ${dotClass}`} />{label}</span><b className="rounded bg-slate-800 px-2 py-0.5 text-xs text-slate-300">{count}</b></div>
+                <div key={String(label)} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2.5 text-sm"><span className="flex items-center gap-2 text-slate-700"><span className={`h-2 w-2 rounded-full ${dotClass}`} />{label}</span><b className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-700">{count}</b></div>
               ))}
             </div>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-            <h3 className="font-semibold text-white">Visibilidad vs. competidores</h3>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 className="font-semibold text-slate-950">Visibilidad vs. competidores</h3>
             <p className="text-xs text-slate-500">Share of voice orgánico (%)</p>
             <div className="mt-4 h-64 min-w-0">
               <ResponsiveContainer width="100%" height="100%" minWidth={0} initialDimension={{ width: 360, height: 256 }}>
-                <BarChart layout="vertical" data={[{ name: project.domain, value: 38 }, { name: "competidor-a.com", value: 42 }, { name: "competidor-b.com", value: 31 }, { name: "competidor-c.com", value: 22 }]}><CartesianGrid strokeDasharray="3 3" stroke="#1e293b" /><XAxis type="number" stroke="#64748b" /><YAxis type="category" dataKey="name" width={110} stroke="#64748b" fontSize={10} /><Tooltip contentStyle={tooltipStyle} /><Bar dataKey="value" fill="#6366f1" radius={[0, 4, 4, 0]} /></BarChart>
+                <BarChart layout="vertical" data={[{ name: project.domain, value: 38 }, { name: "competidor-a.com", value: 42 }, { name: "competidor-b.com", value: 31 }, { name: "competidor-c.com", value: 22 }]}><CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" /><XAxis type="number" stroke="#64748b" /><YAxis type="category" dataKey="name" width={110} stroke="#64748b" fontSize={10} /><Tooltip contentStyle={tooltipStyle} /><Bar dataKey="value" fill="#171a21" radius={[0, 4, 4, 0]} /></BarChart>
               </ResponsiveContainer>
             </div>
           </div>
@@ -346,12 +346,12 @@ export function KpiDashboard({ project }: { project: Client }) {
 
 function DataTable({ title, columns, rows }: { title: string; columns: string[]; rows: (string | number)[][] }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
-      <h3 className="border-b border-slate-800 px-4 py-3 font-semibold text-white">{title}</h3>
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+      <h3 className="border-b border-slate-200 px-4 py-3 font-semibold text-slate-950">{title}</h3>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="bg-slate-950/40 text-xs uppercase text-slate-500"><tr>{columns.map((column) => <th key={column} className="px-4 py-3 font-medium">{column}</th>)}</tr></thead>
-          <tbody className="divide-y divide-slate-800">{rows.map((row, rowIndex) => <tr key={rowIndex} className="hover:bg-slate-800/30">{row.map((cell, index) => <td key={index} className={`px-4 py-2.5 ${index === 0 ? "font-medium text-slate-200" : "text-slate-400"}`}>{cell}</td>)}</tr>)}</tbody>
+          <thead className="bg-white text-xs uppercase text-slate-500"><tr>{columns.map((column) => <th key={column} className="px-4 py-3 font-medium">{column}</th>)}</tr></thead>
+          <tbody className="divide-y divide-slate-800">{rows.map((row, rowIndex) => <tr key={rowIndex} className="hover:bg-slate-100/30">{row.map((cell, index) => <td key={index} className={`px-4 py-2.5 ${index === 0 ? "font-medium text-slate-800" : "text-slate-600"}`}>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </div>
@@ -361,10 +361,10 @@ function DataTable({ title, columns, rows }: { title: string; columns: string[];
 function HorizontalBars({ title, subtitle, data, color }: { title: string; subtitle: string; data: { name: string; value: number; label: string }[]; color: string }) {
   const max = Math.max(...data.map((item) => item.value), 1)
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
-      <h3 className="font-semibold text-white">{title}</h3><p className="text-xs text-slate-500">{subtitle}</p>
+    <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <h3 className="font-semibold text-slate-950">{title}</h3><p className="text-xs text-slate-500">{subtitle}</p>
       <div className="mt-5 space-y-3">
-        {data.map((item) => <div key={item.name} className="grid grid-cols-[minmax(100px,180px)_1fr] items-center gap-3 text-xs"><span className="truncate text-slate-400">{item.name}</span><div className="h-8 rounded bg-slate-950"><div className="flex h-full items-center rounded px-2 text-slate-950" style={{ width: `${Math.max(12, (item.value / max) * 100)}%`, background: color }}><span className="whitespace-nowrap font-medium">{numberFmt.format(item.value)} · {item.label}</span></div></div></div>)}
+        {data.map((item) => <div key={item.name} className="grid grid-cols-[minmax(100px,180px)_1fr] items-center gap-3 text-xs"><span className="truncate text-slate-600">{item.name}</span><div className="h-8 rounded bg-[#f4f4f0]"><div className="flex h-full items-center rounded px-2 text-slate-950" style={{ width: `${Math.max(12, (item.value / max) * 100)}%`, background: color }}><span className="whitespace-nowrap font-medium">{numberFmt.format(item.value)} · {item.label}</span></div></div></div>)}
       </div>
     </div>
   )

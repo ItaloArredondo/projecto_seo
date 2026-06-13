@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import {
   FileText,
@@ -29,12 +29,12 @@ function MappingTable({ block }: { block: MappingBlock }) {
     year: "numeric",
   })
   return (
-    <div className="overflow-hidden rounded-lg border border-slate-800 bg-slate-950/50">
-      <div className="border-b border-slate-800 px-3 py-2.5">
+    <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+      <div className="border-b border-slate-200 px-3 py-2.5">
         <div className="flex items-center gap-2">
-          <Map className="h-4 w-4 text-indigo-400" />
-          <span className="text-sm font-semibold text-slate-200">{block.categoria}</span>
-          <span className="rounded-md bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+          <Map className="h-4 w-4 text-black" />
+          <span className="text-sm font-semibold text-slate-800">{block.categoria}</span>
+          <span className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600">
             {block.url}
           </span>
         </div>
@@ -43,7 +43,7 @@ function MappingTable({ block }: { block: MappingBlock }) {
           {block.acciones.map((a) => (
             <span
               key={a}
-              className="inline-flex items-center gap-1 rounded-md bg-slate-800/70 px-1.5 py-0.5 text-[10px] text-slate-300"
+              className="inline-flex items-center gap-1 rounded-md bg-slate-100/70 px-1.5 py-0.5 text-[10px] text-slate-700"
             >
               <Wrench className="h-2.5 w-2.5 text-slate-500" />
               {a}
@@ -54,13 +54,13 @@ function MappingTable({ block }: { block: MappingBlock }) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-slate-800 text-[10px] uppercase tracking-wide text-slate-500">
+            <tr className="border-b border-slate-200 text-[10px] uppercase tracking-wide text-slate-500">
               <th className="px-3 py-2 font-medium">Keyword</th>
               <th className="px-2 py-2 font-medium">Intención</th>
               <th className="px-2 py-2 text-right font-medium">Vol.</th>
               <th className="px-2 py-2 text-center font-medium">Antes</th>
               <th className="px-2 py-2 text-center font-medium">Actual</th>
-              <th className="px-3 py-2 text-right font-medium">Δ Pos.</th>
+              <th className="px-3 py-2 text-right font-medium">Î” Pos.</th>
             </tr>
           </thead>
           <tbody>
@@ -69,9 +69,9 @@ function MappingTable({ block }: { block: MappingBlock }) {
               const color =
                 r.delta > 0 ? "text-emerald-400" : r.delta < 0 ? "text-red-400" : "text-slate-500"
               return (
-                <tr key={r.keyword} className="border-b border-slate-800/60 last:border-0">
+                <tr key={r.keyword} className="border-b border-slate-200/60 last:border-0">
                   <td className="px-3 py-2">
-                    <span className="font-medium text-slate-200">{r.keyword}</span>
+                    <span className="font-medium text-slate-800">{r.keyword}</span>
                     <span className="ml-1.5 text-[10px] text-slate-500">{r.tipo}</span>
                   </td>
                   <td className="px-2 py-2">
@@ -79,11 +79,11 @@ function MappingTable({ block }: { block: MappingBlock }) {
                       {r.intent}
                     </span>
                   </td>
-                  <td className="px-2 py-2 text-right tabular-nums text-slate-400">
+                  <td className="px-2 py-2 text-right tabular-nums text-slate-600">
                     {numberFmt.format(r.volumen)}
                   </td>
                   <td className="px-2 py-2 text-center tabular-nums text-slate-500">#{r.posAntes}</td>
-                  <td className="px-2 py-2 text-center tabular-nums font-semibold text-slate-200">
+                  <td className="px-2 py-2 text-center tabular-nums font-semibold text-slate-800">
                     #{r.posActual}
                   </td>
                   <td className={`px-3 py-2 text-right tabular-nums font-semibold ${color}`}>
@@ -120,20 +120,20 @@ export function AiReportCard({ report }: { report: AiReport }) {
       {SECTIONS.map((s) => {
         const Icon = s.icon
         return (
-          <div key={s.key} className="rounded-lg border border-slate-800 bg-slate-950/50 p-3">
-            <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-              <Icon className="h-4 w-4 text-indigo-400" />
+          <div key={s.key} className="rounded-lg border border-slate-200 bg-white p-3">
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+              <Icon className="h-4 w-4 text-black" />
               {s.title}
             </h4>
-            <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{report[s.key]}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{report[s.key]}</p>
           </div>
         )
       })}
 
       {report.keywordMapping && report.keywordMapping.length > 0 && (
         <div className="space-y-2">
-          <h4 className="flex items-center gap-2 px-1 text-sm font-semibold text-slate-200">
-            <Map className="h-4 w-4 text-indigo-400" />
+          <h4 className="flex items-center gap-2 px-1 text-sm font-semibold text-slate-800">
+            <Map className="h-4 w-4 text-black" />
             Evolución del Keyword Mapping (desde la optimización)
           </h4>
           {report.keywordMapping.map((block) => (
@@ -149,7 +149,7 @@ export function AiReportCard({ report }: { report: AiReport }) {
         </h4>
         <ul className="mt-2 space-y-1.5">
           {report.recomendaciones.map((r, i) => (
-            <li key={i} className="flex gap-2 text-sm leading-relaxed text-slate-300">
+            <li key={i} className="flex gap-2 text-sm leading-relaxed text-slate-700">
               <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-[10px] font-semibold text-emerald-400">
                 {i + 1}
               </span>

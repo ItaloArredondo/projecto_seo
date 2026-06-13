@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { Fragment, useMemo, useRef, useState } from "react"
 import {
@@ -221,7 +221,7 @@ export function KeywordMapping({
         subtitle={`${project.name} · Mapa de palabras clave por URL con seguimiento diario, semanal y mensual`}
       />
 
-      <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
+      <div className="rounded-xl border border-slate-200 bg-white p-3">
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative min-w-56 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
@@ -229,14 +229,14 @@ export function KeywordMapping({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar por keyword o URL..."
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-slate-200 outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-300 bg-[#f4f4f0] py-2.5 pl-9 pr-3 text-sm text-slate-800 outline-none focus:border-black"
             />
           </label>
 
           <select
             value={mappingFilter}
             onChange={(event) => setMappingFilter(event.target.value as MappingFilter)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-200"
+            className="rounded-lg border border-slate-300 bg-[#f4f4f0] px-3 py-2.5 text-sm text-slate-800"
           >
             <option>Todas</option>
             <option>Principal</option>
@@ -246,7 +246,7 @@ export function KeywordMapping({
           <select
             value={intentFilter}
             onChange={(event) => setIntentFilter(event.target.value as typeof intentFilter)}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-200"
+            className="rounded-lg border border-slate-300 bg-[#f4f4f0] px-3 py-2.5 text-sm text-slate-800"
           >
             <option>Todas</option>
             <option>Transaccional</option>
@@ -262,19 +262,19 @@ export function KeywordMapping({
                   : new Set(visibleCategories.map((item) => item.url)),
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2.5 text-sm text-slate-300 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
           >
             <ChevronsUpDown className="h-4 w-4" />
             {expanded.size ? "Contraer" : "Expandir"} todo
           </button>
 
-          <div className="flex rounded-lg border border-slate-700 bg-slate-950 p-1">
+          <div className="flex rounded-lg border border-slate-300 bg-[#f4f4f0] p-1">
             {(["daily", "weekly", "monthly"] as const).map((option) => (
               <button
                 key={option}
                 onClick={() => setView(option)}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium ${
-                  view === option ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-white"
+                  view === option ? "bg-[#d7ff00] text-slate-950" : "text-slate-600 hover:text-slate-950"
                 }`}
               >
                 {option === "daily" ? "Diaria" : option === "weekly" ? "Semanal" : "Mensual"}
@@ -288,14 +288,14 @@ export function KeywordMapping({
               type="date"
               value={anchorDate}
               onChange={(event) => setAnchorDate(event.target.value)}
-              className="rounded-lg border border-slate-700 bg-slate-950 py-2.5 pl-9 pr-3 text-sm text-slate-200"
+              className="rounded-lg border border-slate-300 bg-[#f4f4f0] py-2.5 pl-9 pr-3 text-sm text-slate-800"
             />
           </label>
 
           <select
             value={columnCount}
             onChange={(event) => setColumnCount(Number(event.target.value))}
-            className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-slate-200"
+            className="rounded-lg border border-slate-300 bg-[#f4f4f0] px-3 py-2.5 text-sm text-slate-800"
             aria-label="Cantidad de columnas"
           >
             {[3, 4, 5, 6].map((count) => <option key={count} value={count}>{count} cols</option>)}
@@ -313,7 +313,7 @@ export function KeywordMapping({
           />
           <button
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2.5 text-sm font-semibold text-white hover:bg-indigo-500"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#d7ff00] px-3 py-2.5 text-sm font-semibold text-slate-950 hover:bg-[#c8ed00]"
           >
             <Upload className="h-4 w-4" />
             Importar CSV / Excel
@@ -327,10 +327,10 @@ export function KeywordMapping({
         )}
       </div>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+      <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1050px] text-left text-sm">
-            <thead className="border-b border-slate-800 bg-slate-950/50 text-[11px] uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 bg-white text-[11px] uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="min-w-72 px-4 py-3 font-medium">URL / Keyword</th>
                 <th className="px-3 py-3 font-medium">Tipo</th>
@@ -340,13 +340,13 @@ export function KeywordMapping({
                   <th
                     key={column}
                     className={`px-3 py-3 text-center font-medium ${
-                      index === columns.length - 1 ? "bg-indigo-500/10 text-indigo-300" : ""
+                      index === columns.length - 1 ? "bg-[#d7ff00]/35 text-black" : ""
                     }`}
                   >
                     {formatColumn(column, view)}
                   </th>
                 ))}
-                <th className="px-4 py-3 text-right font-medium">Δ Neto</th>
+                <th className="px-4 py-3 text-right font-medium">Î” Neto</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800">
@@ -354,12 +354,12 @@ export function KeywordMapping({
                 const isExpanded = expanded.has(category.url)
                 return (
                   <Fragment key={category.url}>
-                    <tr className="bg-slate-950/30 hover:bg-slate-800/50">
+                    <tr className="bg-[#f4f4f0]/30 hover:bg-slate-100/50">
                       <td className="px-4 py-3">
                         <button onClick={() => toggle(category.url)} className="flex items-center gap-2 text-left">
                           {isExpanded ? <ChevronDown className="h-4 w-4 text-slate-500" /> : <ChevronRight className="h-4 w-4 text-slate-500" />}
                           <span>
-                            <span className="block font-mono text-xs font-semibold text-indigo-300">{category.url}</span>
+                            <span className="block font-mono text-xs font-semibold text-black">{category.url}</span>
                             <span className="block text-[11px] text-slate-500">{category.keywords.length} keywords mapeadas</span>
                           </span>
                         </button>
@@ -372,21 +372,21 @@ export function KeywordMapping({
                         const positions = columns.map((column, index) => positionFor(keyword, column, index, columns.length))
                         const delta = positions[0] - positions[positions.length - 1]
                         return (
-                          <tr key={`${category.url}-${keyword.keyword}`} className="hover:bg-slate-800/35">
-                            <td className="px-4 py-3 pl-12 font-medium text-slate-200">{keyword.keyword}</td>
+                          <tr key={`${category.url}-${keyword.keyword}`} className="hover:bg-slate-100/35">
+                            <td className="px-4 py-3 pl-12 font-medium text-slate-800">{keyword.keyword}</td>
                             <td className="px-3 py-3">
                               <span className={`rounded-full px-2 py-1 text-[11px] ${
                                 keyword.tipo === "Principal"
-                                  ? "bg-indigo-500/15 text-indigo-300"
+                                  ? "bg-[#d7ff00]/50 text-black"
                                   : "bg-violet-500/15 text-violet-300"
                               }`}>
                                 {keyword.tipo}
                               </span>
                             </td>
-                            <td className="px-3 py-3 text-right tabular-nums text-slate-400">{numberFmt.format(keyword.volumen)}</td>
-                            <td className="px-3 py-3 text-xs text-slate-400">{keyword.intent}</td>
+                            <td className="px-3 py-3 text-right tabular-nums text-slate-600">{numberFmt.format(keyword.volumen)}</td>
+                            <td className="px-3 py-3 text-xs text-slate-600">{keyword.intent}</td>
                             {positions.map((position, index) => (
-                              <td key={columns[index]} className={`px-3 py-3 text-center ${index === positions.length - 1 ? "bg-indigo-500/5" : ""}`}>
+                              <td key={columns[index]} className={`px-3 py-3 text-center ${index === positions.length - 1 ? "bg-[#d7ff00]/20" : ""}`}>
                                 <span className={`inline-flex min-w-12 justify-center rounded-lg border px-2 py-1 text-xs font-semibold ${statusClass(position, positions[index - 1])}`}>
                                   {position < (positions[index - 1] ?? position) ? "↑" : position > (positions[index - 1] ?? position) ? "↓" : "="} {position}
                                 </span>
@@ -406,7 +406,7 @@ export function KeywordMapping({
             </tbody>
           </table>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 px-4 py-3 text-xs text-slate-500">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs text-slate-500">
           <span>{totalKeywords} keywords · {visibleCategories.length} URLs</span>
           <span className="flex items-center gap-2">
             <FileSpreadsheet className="h-4 w-4" />
