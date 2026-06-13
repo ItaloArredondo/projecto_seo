@@ -17,6 +17,8 @@ export interface Client {
   name: string
   domain: string
   industry: ClientIndustry
+  conversionType?: "Compras" | "Leads"
+  currency?: string
   created_at: string
   updated_at: string
 }
@@ -388,6 +390,7 @@ export interface MappedKeyword {
   tipo: "Principal" | "Secundaria"
   posAntes: number // posición ~1 mes atrás (antes de optimizar)
   posActual: number // posición actual
+  positionHistory?: Record<string, number>
 }
 
 export interface OptimizedCategory {

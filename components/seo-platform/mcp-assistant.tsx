@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react"
 import { Bot, Send, User, Loader2, Sparkles } from "lucide-react"
-import { CLIENTS } from "@/lib/mock-data"
 import {
   LOADING_STAGES,
   processQuery,
@@ -12,7 +11,6 @@ import {
 } from "@/lib/seo-engine"
 import { AiReportCard } from "./ai-report-card"
 import { TracePanel } from "./trace-panel"
-import { ClientSelect } from "./client-select"
 import { PageHeader } from "./page-header"
 
 interface Message {
@@ -29,8 +27,7 @@ const SUGGESTIONS = [
   "Analiza el rendimiento del blog y contenido informacional",
 ]
 
-export function McpAssistant() {
-  const [clientId, setClientId] = useState(CLIENTS[0].id)
+export function McpAssistant({ clientId, projectName }: { clientId: string; projectName: string }) {
   const [input, setInput] = useState("")
   const [messages, setMessages] = useState<Message[]>([])
   const [stageIndex, setStageIndex] = useState<number>(-1)
@@ -45,7 +42,6 @@ export function McpAssistant() {
 
   async function runQuery(prompt: string) {
     if (!prompt.trim() || isLoading) return
-    const client = CLIENTS.find((c) => c.id === clientId)!
     const userMsg: Message = { id: Date.now(), role: "user", text: prompt }
     setMessages((prev) => [...prev, userMsg])
     setInput("")
@@ -56,7 +52,7 @@ export function McpAssistant() {
       await new Promise((r) => setTimeout(r, 850))
     }
 
-    const result = processQuery(prompt, client.id)
+    const result = processQuery(prompt, clientId)
     const reportId = `rpt_${Math.floor(1000 + Math.random() * 8999)}`
     const log = buildAgentLog(reportId)
     setLastLog(log)
@@ -77,11 +73,8 @@ export function McpAssistant() {
       <div className="border-b border-slate-800 px-4 py-5 sm:px-6 lg:px-8">
         <PageHeader
           title="Asistente Conversacional MCP"
-          subtitle="Núcleo del MVP · Model Context Protocol + Agentes de IA (Extractor → Analista → Redactor)"
+          subtitle={`${projectName} · Model Context Protocol + Agentes de IA (Extractor → Analista → Redactor)`}
         />
-        <div className="max-w-md">
-          <ClientSelect value={clientId} onChange={setClientId} />
-        </div>
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[1fr_360px]">

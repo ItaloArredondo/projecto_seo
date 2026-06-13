@@ -9,10 +9,28 @@ import { AgentMonitor } from "@/components/seo-platform/agent-monitor"
 import { KeywordMapping } from "@/components/seo-platform/keyword-mapping"
 import { ToastProvider } from "@/components/seo-platform/toast"
 import { Menu } from "lucide-react"
+import { CLIENTS, getKeywordMapping, type Client, type OptimizedCategory } from "@/lib/mock-data"
+import { ProjectSelector } from "@/components/seo-platform/project-selector"
 
 export default function Page() {
   const [view, setView] = useState<ViewKey>("dashboard")
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [projects, setProjects] = useState<Client[]>(CLIENTS)
+  const [selectedProject, setSelectedProject] = useState<Client | null>(null)
+  const [projectMappings, setProjectMappings] = useState<Record<string, OptimizedCategory[]>>({})
+
+  if (!selectedProject) {
+    return (
+      <ProjectSelector
+        projects={projects}
+        onSelect={setSelectedProject}
+        onCreate={(project) => {
+          setProjects((current) => [project, ...current])
+          setSelectedProject(project)
+        }}
+      />
+    )
+  }
 
   return (
     <ToastProvider>
@@ -25,6 +43,8 @@ export default function Page() {
           }}
           mobileOpen={mobileOpen}
           onCloseMobile={() => setMobileOpen(false)}
+          projectName={selectedProject.name}
+          onChangeProject={() => setSelectedProject(null)}
         />
 
         <div className="flex flex-1 min-w-0 flex-col">
@@ -42,9 +62,21 @@ export default function Page() {
           </header>
 
           <main className="min-w-0 flex-1">
-            {view === "dashboard" && <KpiDashboard />}
-            {view === "assistant" && <McpAssistant />}
-            {view === "keywords" && <KeywordMapping />}
+            {view === "dashboard" && (
+              <KpiDashboard clientId={selectedProject.id} projectName={selectedProject.name} />
+            )}
+            {view === "assistant" && (
+              <McpAssistant clientId={selectedProject.id} projectName={selectedProject.name} />
+            )}
+            {view === "keywords" && (
+              <KeywordMapping
+                project={selectedProject}
+                categories={projectMappings[selectedProject.id] ?? getKeywordMapping(selectedProject.id)}
+                onImport={(categories) =>
+                  setProjectMappings((current) => ({ ...current, [selectedProject.id]: categories }))
+                }
+              />
+            )}
             {view === "history" && <ReportsHistory />}
             {view === "admin" && <AgentMonitor />}
           </main>

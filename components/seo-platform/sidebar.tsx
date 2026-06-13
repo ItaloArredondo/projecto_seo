@@ -10,6 +10,7 @@ import {
   Activity,
   X,
   CircleUser,
+  ChevronsLeft,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -34,11 +35,15 @@ export function Sidebar({
   onSelect,
   mobileOpen,
   onCloseMobile,
+  projectName,
+  onChangeProject,
 }: {
   active: ViewKey
   onSelect: (v: ViewKey) => void
   mobileOpen: boolean
   onCloseMobile: () => void
+  projectName: string
+  onChangeProject: () => void
 }) {
   // Sesión JWT simulada con expiración de 1 hora
   const [secondsLeft, setSecondsLeft] = useState(3600)
@@ -74,6 +79,16 @@ export function Sidebar({
 
       {/* Navegación */}
       <nav className="flex-1 space-y-1 px-3 py-4">
+        <button
+          onClick={onChangeProject}
+          className="mb-4 flex w-full items-center gap-2 rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2.5 text-left text-xs text-slate-300 hover:border-indigo-500/50"
+        >
+          <ChevronsLeft className="h-4 w-4 text-indigo-400" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[10px] uppercase tracking-wide text-slate-500">Proyecto activo</span>
+            <span className="block truncate font-medium">{projectName}</span>
+          </span>
+        </button>
         {NAV.map((item) => {
           const Icon = item.icon
           const isActive = active === item.key

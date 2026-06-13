@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import {
   ResponsiveContainer,
   ComposedChart,
@@ -24,8 +24,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
 } from "lucide-react"
-import { CLIENTS, getKpis, getTrendData } from "@/lib/mock-data"
-import { ClientSelect } from "./client-select"
+import { getKpis, getTrendData } from "@/lib/mock-data"
 import { PageHeader } from "./page-header"
 
 const numberFmt = new Intl.NumberFormat("es-PE")
@@ -97,8 +96,7 @@ const tooltipStyle = {
   fontSize: "12px",
 }
 
-export function KpiDashboard() {
-  const [clientId, setClientId] = useState(CLIENTS[0].id)
+export function KpiDashboard({ clientId, projectName }: { clientId: string; projectName: string }) {
   const kpis = useMemo(() => getKpis(clientId), [clientId])
   const trend = useMemo(() => getTrendData(clientId), [clientId])
 
@@ -106,15 +104,8 @@ export function KpiDashboard() {
     <div className="px-4 py-6 sm:px-6 lg:px-8">
       <PageHeader
         title="Dashboard de KPIs"
-        subtitle="CU-03 · Visualización de métricas en tiempo real (Google Search Console + GA4)"
+        subtitle={`${projectName} · Visualización de métricas en tiempo real (Google Search Console + GA4)`}
       />
-
-      <div className="mb-6 max-w-md">
-        <label className="mb-1.5 block text-xs font-medium text-slate-400">
-          Cliente de la muestra
-        </label>
-        <ClientSelect value={clientId} onChange={setClientId} />
-      </div>
 
       {/* Tarjetas KPI */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
