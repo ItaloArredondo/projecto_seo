@@ -20,7 +20,7 @@ const NAV: { key: ViewKey; label: string; icon: typeof BarChart3; cu: string }[]
   { key: "dashboard", label: "Dashboard de KPIs", icon: BarChart3, cu: "CU-03" },
   { key: "assistant", label: "Asistente MCP", icon: Bot, cu: "MVP" },
   { key: "keywords", label: "Keyword Mapping", icon: KeyRound, cu: "SEO" },
-  { key: "history", label: "Historial de Reportes", icon: FolderClock, cu: "CU-04 / CU-05" },
+  { key: "history", label: "Reportes", icon: FolderClock, cu: "CU-04 / CU-05" },
   { key: "admin", label: "Panel del Administrador", icon: ShieldCheck, cu: "CU-06" },
 ]
 

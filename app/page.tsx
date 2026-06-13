@@ -77,7 +77,12 @@ export default function Page() {
                 }
               />
             )}
-            {view === "history" && <ReportsHistory />}
+            {view === "history" && (
+              <ReportsHistory
+                project={selectedProject}
+                categories={projectMappings[selectedProject.id] ?? getKeywordMapping(selectedProject.id)}
+              />
+            )}
             {view === "admin" && <AgentMonitor />}
           </main>
         </div>
