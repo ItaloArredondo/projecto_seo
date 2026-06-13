@@ -63,7 +63,7 @@ export default function Page() {
 
           <main className="min-w-0 flex-1">
             {view === "dashboard" && (
-              <KpiDashboard clientId={selectedProject.id} projectName={selectedProject.name} />
+              <KpiDashboard project={selectedProject} />
             )}
             {view === "assistant" && (
               <McpAssistant clientId={selectedProject.id} projectName={selectedProject.name} />
